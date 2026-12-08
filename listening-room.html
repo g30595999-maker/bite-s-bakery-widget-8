@@ -214,7 +214,7 @@ button:hover{background:rgba(185,151,92,.12);transform:translateY(-1px)}
 </div>
 </div>
 <div class="wrap">
-<div class="topbar"><div><div class="kicker"></div><h1>Wavesline Archive</h1><div class="subtitle">Happy Graduation</div></div><button class="theme-btn" id="theme">LIGHT / DARK</button></div>
+<div class="topbar"><div><div class="kicker"></div><h1>Wavesline Archive</h1><div class="subtitle">"Happy Graduation!"</div></div><button class="theme-btn" id="theme">LIGHT / DARK</button></div>
 <main class="frame">
 <div class="archive-head"><h2>Luuk Herssen</h2><span>From the Official Game</span><button aria-label="Send a heart" id="heartButton" title="Send a heart" type="button">♡ <span id="heartCount">0</span></button></div>
 <div class="vn-toolbar">
@@ -780,12 +780,38 @@ document.getElementById('openArchive').onclick=()=>{
     syncResume();
   }else{showGroupStart(0);playAt(groups[0].luuk[0]-1,true,false)}
 };
+
 function startTypingDelay(){
-  phase='typing';replyPrompt.hidden=true;typingIndicator.hidden=false;setState('Luuk is replying');
+  phase='typing';
+  replyPrompt.hidden=true;
+  typingIndicator.hidden=false;
+  setState('Luuk is replying');
   saveProgress(0);
+
   const delay=1000+Math.floor(Math.random()*2001);
+
   document.querySelectorAll('.message.rover .play').forEach(b=>b.disabled=true);
-  clearTimeout(typingTimer);typingTimer=setTimeout(()=>{typingIndicator.hidden=true;document.querySelectorAll('.message.rover .play').forEach(b=>b.disabled=false);const next=groupIndex+1;if(next<groups.length){showGroupStart(next)}else{phase='finished';setState('Conversation complete')}},delay);
+
+  clearTimeout(typingTimer);
+  typingTimer=setTimeout(()=>{
+    typingIndicator.hidden=true;
+    document.querySelectorAll('.message.rover .play').forEach(b=>b.disabled=false);
+
+    const next=groupIndex+1;
+
+    if(next<groups.length){
+      showGroupStart(next);
+
+      const firstLuukMessage=groups[next].luuk[0];
+      playAt(firstLuukMessage-1,true,false);
+
+    }else{
+      phase='finished';
+      setState('Conversation complete');
+    }
+  },delay);
+}
+
 }
 function playRoverReplies(messageNumbers){
   pauseAll();current=-1;playingAll=false;
