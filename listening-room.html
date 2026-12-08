@@ -778,7 +778,7 @@ document.getElementById('openArchive').onclick=()=>{
     if(saved.phase==='reply'||saved.phase==='typing'){groups[groupIndex].rover.forEach(revealRover);if(saved.phase==='typing')startTypingDelay();else showReplyPrompt()}
     else{phase='listening';audios[current].currentTime=saved.time||0;setState('Paused')}
     syncResume();
-  }else{showGroupStart(0);setState('Ready')}
+  }else{showGroupStart(0);playAt(groups[0].luuk[0]-1,true,false)}
 };
 function startTypingDelay(){
   phase='typing';replyPrompt.hidden=true;typingIndicator.hidden=false;setState('Luuk is replying');
