@@ -1,0 +1,42 @@
+BITE'S BAKERY — WAVESLINE ARCHIVE
+GitHub Pages deployment folder (V11)
+
+IMPORTANT
+Upload the CONTENTS of this folder directly to the root of your GitHub Pages publishing source.
+Do not upload this folder as one nested folder inside your repository.
+
+Your repository root should look like this:
+
+  index.html
+  listening-room.html
+  audio/
+    message_01.mp3
+    ...
+    message_26.mp3
+  graduation_transcript.txt
+  graduation_wavesline_full_audio.mp3
+  clip_timing_notes.json
+  START-HERE.txt
+  .nojekyll
+
+DEPLOY
+1. Create/open a GitHub repository.
+2. Upload all files and the audio/ folder from this package to the repository root.
+3. In Settings → Pages, choose the branch you uploaded to and /(root) as the publishing folder.
+4. Wait for the Pages deployment to finish.
+5. Open the published https://<username>.github.io/<repository>/ URL.
+
+AUDIO PATH CHECK
+The listening room references audio with relative paths:
+  audio/message_01.mp3 through audio/message_26.mp3
+
+Keep the audio folder beside listening-room.html. Do not rename it or change filename capitalization.
+
+NOTION
+Once the GitHub Pages URL works in a normal browser tab, add it to Notion using /embed.
+Notion does not host this HTML project itself.
+
+NOTES
+- This is a static site; the heart count is stored locally in each visitor's browser and is not a shared global counter.
+- Browser autoplay restrictions may affect audio until the visitor interacts with the page.
+- This package has been structurally checked, but a live GitHub Pages deployment and Notion embed test have not been performed.

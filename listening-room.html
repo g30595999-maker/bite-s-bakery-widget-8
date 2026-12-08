@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#17130f" name="theme-color"/><title>Wavesline Archive — Listening Room</title>
+<style>
+:root{--bg:#17130f;--panel:rgba(25,19,16,.78);--panel2:rgba(39,29,23,.67);--ink:#f0e2cd;--muted:#c0aa8b;--gold:#d4ad70;--gold2:#f0d5a4;--line:rgba(211,166,97,.55);--line-soft:rgba(211,166,97,.22);--bubble:rgba(33,25,21,.78);--rover:rgba(211,163,88,.97);--shadow:rgba(0,0,0,.35)}
+:root[data-theme="light"]{--bg:#eee6d8;--panel:rgba(255,249,238,.82);--panel2:rgba(255,250,241,.72);--ink:#493729;--muted:#806b54;--gold:#a77a3e;--gold2:#805a2c;--line:rgba(154,111,52,.55);--line-soft:rgba(154,111,52,.24);--bubble:rgba(255,250,241,.86);--rover:rgba(218,179,112,.98);--shadow:rgba(64,43,23,.15)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
+/* User-provided official artwork: right half emphasized, softly blurred and kept low-opacity. */
+.bg-art{position:fixed;inset:-18px;z-index:-3;background-image:url('https://pbs.twimg.com/media/HCPfWFXbEAEGwzF?format=jpg&name=large');background-size:cover;background-position:88% center;filter:blur(4px) saturate(.82);opacity:.20;transform:scale(1.04);pointer-events:none}
+.bg-wash{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(110deg,rgba(17,13,11,.94) 0%,rgba(24,18,14,.78) 55%,rgba(17,13,11,.88) 100%)}
+:root[data-theme="light"] .bg-wash{background:linear-gradient(110deg,rgba(244,236,221,.92),rgba(249,242,230,.76) 55%,rgba(240,230,213,.90))}
+.stars{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:.55}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--gold2);box-shadow:0 0 5px 1px var(--gold);opacity:.18;animation:twinkle var(--speed,4s) ease-in-out infinite;animation-delay:var(--delay,0s)}
+.star:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:1px;background:var(--gold2);transform:translate(-50%,-50%);opacity:.4}
+.star:before{content:"";position:absolute;left:50%;top:50%;width:1px;height:8px;background:var(--gold2);transform:translate(-50%,-50%);opacity:.4}
+@keyframes twinkle{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.85;transform:scale(1.35)}}
+.wrap{max-width:900px;margin:0 auto;padding:28px 22px 52px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.kicker{font:10px/1.5 system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(27px,4vw,39px);font-weight:400;letter-spacing:.075em;color:var(--gold2);margin:6px 0 2px;text-shadow:0 2px 18px var(--shadow)}
+.subtitle{font:12px system-ui,sans-serif;letter-spacing:.12em;color:var(--muted)}
+button{font:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--line);background:linear-gradient(145deg,rgba(211,166,97,.15),rgba(70,49,31,.18));border-radius:999px;padding:9px 14px;transition:transform .18s,border-color .18s,background .18s}
+button:hover{border-color:var(--gold2);transform:translateY(-1px)}
+.theme-btn{font:11px system-ui,sans-serif;letter-spacing:.08em}
+.frame{position:relative;border:1px solid var(--line);border-radius:24px;padding:18px;background:var(--panel);box-shadow:0 18px 60px var(--shadow),inset 0 0 0 1px rgba(255,226,177,.07);backdrop-filter:blur(13px)}
+.frame:before,.frame:after{content:"";position:absolute;inset:7px;border:1px solid var(--line-soft);border-radius:18px;pointer-events:none}
+.frame:after{inset:12px;border-color:rgba(255,222,165,.08)}
+.header-card{position:relative;padding:22px 24px 19px;border:1px solid var(--line-soft);border-radius:16px;background:var(--panel2);text-align:center;overflow:hidden}
+.header-card:before,.header-card:after{content:"✦";position:absolute;color:var(--gold);opacity:.7;font-size:15px;top:16px}
+.header-card:before{left:18px}.header-card:after{right:18px}
+.header-card .quote{margin:14px auto 0;max-width:560px;font-size:clamp(16px,2.2vw,20px);font-style:italic;color:var(--gold2)}
+.ornament{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);font-size:12px;margin:7px 0}
+.ornament:before,.ornament:after{content:"";width:42px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.ornament:after{transform:scaleX(-1)}
+.archive-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 2px 12px}
+.archive-head h2{margin:0;font-weight:400;font-size:19px;color:var(--gold2);letter-spacing:.06em}
+.archive-head span{font:10px system-ui,sans-serif;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.messages{position:relative;max-height:650px;overflow:auto;padding:14px 12px;border:1px solid var(--line);border-radius:17px;background:rgba(15,12,10,.22);scrollbar-color:var(--gold) transparent;scrollbar-width:thin}
+:root[data-theme="light"] .messages{background:rgba(255,255,255,.22)}
+.message{position:relative;width:min(82%,650px);margin:10px 0 15px;padding:13px 15px 11px;border:1px solid var(--line-soft);border-radius:15px;background:var(--bubble);box-shadow:0 6px 18px var(--shadow);backdrop-filter:blur(8px)}
+.message.luuk{margin-right:auto;border-top-left-radius:5px}
+.message.rover{margin-left:auto;background:var(--rover);color:#3f2e20;border-color:rgba(255,225,178,.65);border-top-right-radius:5px}
+.speaker{font:10px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.rover .speaker{color:#72502b}
+.message-body{font-size:15px;line-height:1.55}
+.audio-row{display:flex;align-items:center;gap:9px;margin-top:11px}
+.play{width:29px;height:29px;min-width:29px;padding:0;display:grid;place-items:center;font-size:11px;color:var(--gold2);border-color:var(--line);background:rgba(210,169,108,.12)}
+.rover .play{color:#55391d;border-color:rgba(105,73,37,.5);background:rgba(255,255,255,.22)}
+.duration{font:11px system-ui,sans-serif;color:var(--muted);min-width:24px}
+.rover .duration{color:#6e5133}
+.track{height:3px;flex:1;background:rgba(180,145,97,.2);border-radius:10px;overflow:hidden}
+.track span{display:block;height:100%;width:0;background:var(--gold2);transition:width .1s linear}
+.rover .track span{background:#8b622e}
+.status{font:9px system-ui,sans-serif;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.rover .status{color:#745738}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 8px 5px}
+.control-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gold-btn{background:linear-gradient(135deg,#e7c58e,#b8894e);color:#382719;border-color:#f1d5a4;box-shadow:0 4px 14px rgba(180,130,65,.22);font:12px system-ui,sans-serif;letter-spacing:.08em}
+.subtle-btn{font:11px system-ui,sans-serif;letter-spacing:.06em}
+.footer-note{text-align:center;padding:17px 8px 3px;color:var(--muted);font:10px system-ui,sans-serif;letter-spacing:.12em}
+.final-card{margin-top:18px;text-align:center;padding:22px 14px;border-top:1px solid var(--line-soft)}
+.final-card .final-line{font-size:clamp(18px,2.6vw,24px);font-style:italic;color:var(--gold2);max-width:600px;margin:10px auto}
+@media(max-width:620px){.wrap{padding:17px 11px 32px}.topbar{align-items:flex-start}.frame{padding:11px;border-radius:17px}.header-card{padding:20px 15px}.messages{padding:9px 7px;max-height:68vh}.message{width:94%;padding:12px}.controls{align-items:flex-start;flex-direction:column}.archive-head{align-items:flex-start;flex-direction:column;gap:4px}.bg-art{background-position:82% center;opacity:.17}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* V6: opening notification, chronological arrivals, compact visual-novel controls. */
+.entry-gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:rgba(9,7,6,.78);backdrop-filter:blur(9px)}
+.entry-popup{width:min(440px,100%);padding:27px 25px 23px;border:1px solid var(--line);border-radius:17px;background:var(--panel);box-shadow:0 20px 70px rgba(0,0,0,.55);text-align:center;animation:notice-in .65s ease both}
+.entry-popup p{margin:0 0 19px;color:var(--gold2);font-size:clamp(16px,2.2vw,19px)}
+.entry-popup button{min-width:88px}
+body.locked .wrap{visibility:hidden}
+.message{display:none}
+.message.arrived{display:block;animation:transcript-in .35s ease both}
+
+.notification-card{animation:notice-in .9s ease both}
+.notification{font-size:clamp(15px,2vw,18px);color:var(--gold2);letter-spacing:.025em}
+@keyframes notice-in{from{opacity:0;transform:translateY(5px);text-shadow:0 0 0 transparent}to{opacity:1;transform:translateY(0);text-shadow:0 0 14px rgba(212,173,112,.18)}}
+.message-body{display:none}
+.message.revealed .message-body{display:block;animation:transcript-in .28s ease both}
+@keyframes transcript-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.message-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.reveal-btn{padding:3px 0;border:0;background:none;border-radius:0;color:var(--muted);font:9px system-ui,sans-serif;letter-spacing:.15em}
+.reveal-btn:hover{transform:none;color:var(--gold2)}
+.rover .reveal-btn{color:#76562e}
+
+.track{height:22px;position:relative;display:flex;align-items:center;overflow:hidden;background:transparent;border-radius:0}
+.track span{position:absolute;left:0;top:50%;height:2px;transform:translateY(-50%);background:var(--gold);opacity:.42;z-index:0}
+.heartbeat{position:relative;z-index:1;width:100%;height:22px;overflow:visible}
+.heartbeat path{fill:none;stroke:var(--gold2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.rover .heartbeat path{stroke:#795323}
+.message.is-playing .heartbeat path{animation:heartbeat-glow 1.15s ease-in-out infinite}
+@keyframes heartbeat-glow{0%,100%{opacity:.58}50%{opacity:1}}
+.message.is-paused .heartbeat path{animation-play-state:paused}
+.vn-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 2px 12px;padding:10px 12px;border:1px solid var(--line-soft);border-radius:13px;background:var(--panel2)}
+.vn-toolbar .control-group{gap:7px}
+.vn-toolbar button{padding:7px 11px;font:10px system-ui,sans-serif;letter-spacing:.08em}
+#repeatMode{max-width:190px;padding:8px 10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;font:10px system-ui,sans-serif;letter-spacing:.04em}
+.message.selected{outline:1px solid rgba(240,213,164,.48);outline-offset:2px}
+.controls{justify-content:center;padding:10px 8px 4px}
+#playState{font:10px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+.final-divider{height:1px;width:min(180px,45%);margin:12px auto;background:var(--line-soft)}
+@media(max-width:620px){.message-tools{margin-top:7px}.notification{font-size:15px}.vn-toolbar{align-items:flex-start}.vn-toolbar .control-group{width:100%}#repeatMode{max-width:100%;flex:1}.entry-popup{padding:24px 18px}}
+
+
+/* V7 refinement: align the archive with the Bakery's dark letter-card aesthetic. */
+:root{
+  --bg:#191918;--panel:rgba(29,28,26,.94);--panel2:rgba(35,33,30,.94);
+  --ink:#e9dfce;--muted:#a99a81;--gold:#b9975c;--gold2:#d7bd88;
+  --line:rgba(185,151,92,.42);--line-soft:rgba(185,151,92,.18);
+  --bubble:rgba(34,32,29,.96);--rover:rgba(73,61,42,.98);--shadow:rgba(0,0,0,.34)
+}
+:root[data-theme="light"]{
+  --bg:#eee8dc;--panel:rgba(250,246,237,.96);--panel2:rgba(244,237,224,.96);
+  --ink:#43382b;--muted:#82735d;--gold:#9e7b43;--gold2:#80602f;
+  --line:rgba(142,108,57,.42);--line-soft:rgba(142,108,57,.2);
+  --bubble:rgba(250,246,237,.98);--rover:rgba(224,210,183,.98);--shadow:rgba(64,48,28,.12)
+}
+html,body,button,select,input,textarea{font-family:Georgia,"Times New Roman",serif}
+body{background:var(--bg);color:var(--ink)}
+.bg-wash{background:linear-gradient(110deg,rgba(19,19,18,.96),rgba(26,25,23,.94) 58%,rgba(18,18,17,.97))}
+:root[data-theme="light"] .bg-wash{background:linear-gradient(110deg,rgba(239,233,222,.96),rgba(248,243,233,.94) 58%,rgba(235,227,212,.97))}
+.wrap{max-width:820px}
+.frame{border-radius:8px;background:var(--panel);border:1px solid var(--line-soft);box-shadow:0 14px 42px rgba(0,0,0,.22);backdrop-filter:none}
+.frame:before,.frame:after{display:none}
+.header-card,.vn-toolbar,.messages{border-radius:5px;background:var(--panel2);box-shadow:none;backdrop-filter:none}
+.archive-head h2{font-size:clamp(20px,2.8vw,26px);letter-spacing:.015em;color:var(--ink)}
+.archive-head span,.kicker,.subtitle,.speaker,.status,.duration,.notice-kicker,.notice-foot,.reveal-btn,.vn-toolbar button,#repeatMode,.theme-btn{font-family:Georgia,"Times New Roman",serif;letter-spacing:.13em}
+.archive-head span{color:var(--muted)}
+h1{font-size:clamp(25px,3.5vw,34px);letter-spacing:.025em;color:var(--gold2);text-shadow:none}
+.subtitle{font-size:11px;color:var(--muted);letter-spacing:.16em}
+button{border-radius:3px;border-color:var(--line-soft);background:rgba(185,151,92,.06);box-shadow:none}
+button:hover{background:rgba(185,151,92,.12);transform:translateY(-1px)}
+.gold-btn{background:#b9975c;color:#211d16;border:1px solid #d2b77f;border-radius:3px;box-shadow:none;font-size:11px;letter-spacing:.15em}
+.gold-btn:hover{background:#c6a66a}
+.message{border-radius:5px;background:var(--bubble);border-color:var(--line-soft);box-shadow:none;backdrop-filter:none}
+.message.luuk{border-top-left-radius:2px}
+.message.rover{background:var(--rover);color:#eee2ca;border-color:rgba(207,174,116,.3);border-top-right-radius:2px}
+.rover .speaker,.rover .duration,.rover .status,.rover .reveal-btn{color:#d5bd91}
+.message-body{font-size:15px;line-height:1.7;color:var(--ink)}
+.rover .message-body{color:#f0e3cc}
+.vn-toolbar{border:1px solid var(--line-soft);padding:11px 13px}
+.vn-toolbar button{font-size:11px}
+#repeatMode{border-radius:3px;background:var(--panel);font-size:11px}
+.messages{border:1px solid var(--line-soft)}
+.track{height:18px}
+.heartbeat{height:18px}
+.heartbeat path{stroke:var(--gold2);stroke-width:1.35}
+.rover .heartbeat path{stroke:#d3b47b}
+.final-message-label{display:none;margin-top:12px;padding-top:9px;border-top:1px solid var(--line-soft);color:var(--gold2);font:italic 12px Georgia,"Times New Roman",serif;letter-spacing:.06em;text-align:right}
+.message.arrived[data-index="26"] .final-message-label{display:block}
+.entry-gate{background:rgba(12,12,11,.84);backdrop-filter:blur(5px)}
+.entry-popup{width:min(390px,100%);padding:27px 29px 20px;border:1px solid rgba(185,151,92,.46);border-radius:5px;background:#201f1c;box-shadow:0 22px 65px rgba(0,0,0,.56);text-align:center;animation:notice-in .5s ease both}
+:root[data-theme="light"] .entry-popup{background:#f7f1e6}
+.notice-kicker,.notice-foot{color:var(--gold);font-size:9px;text-transform:uppercase}
+.notice-rule{height:1px;width:54px;background:var(--line);margin:13px auto 17px}
+.notice-mark{width:35px;height:35px;display:grid;place-items:center;margin:0 auto 14px;border:1px solid var(--line);border-radius:50%;color:var(--gold2);font-size:19px}
+.entry-popup p{max-width:290px;margin:0 auto 20px;color:var(--ink);font:18px/1.55 Georgia,"Times New Roman",serif;letter-spacing:.005em}
+.entry-popup button{min-width:148px;padding:10px 16px}
+.notice-foot{margin-top:17px;font-size:8px;letter-spacing:.16em;color:var(--muted)}
+@media(max-width:620px){.entry-popup{padding:24px 20px 18px}.archive-head h2{font-size:20px}.message-body{font-size:14px}}
+
+
+/* V8: the player's selected dialogue and a live voice waveform. */
+.message.rover{
+  border:1px solid rgba(185,151,92,.58);border-right:2px solid var(--gold2);
+  border-radius:5px 2px 5px 5px;
+  background:linear-gradient(135deg,rgba(185,151,92,.19),rgba(185,151,92,.07));
+  color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,235,196,.025)
+}
+.message.rover:before{content:"";position:absolute;right:-1px;top:13px;width:5px;height:5px;background:var(--gold2);transform:rotate(45deg);opacity:.8}
+.message.rover .speaker{color:var(--gold2);font-size:9px;letter-spacing:.2em}
+.message.rover .speaker:after{content:"  ·  YOUR RESPONSE";font-size:8px;letter-spacing:.16em;color:var(--muted)}
+.message.rover .message-body{color:var(--ink)}
+.message.rover .duration,.message.rover .status,.message.rover .reveal-btn{color:var(--muted)}
+.message.rover .play{color:var(--gold2);border-color:var(--line);background:rgba(185,151,92,.1)}
+.message.rover .track{background:transparent}
+.message.rover .track span{background:var(--gold2);opacity:.22}
+.heartbeat{width:100%;height:28px;display:block;overflow:visible}
+.heartbeat path{fill:none;stroke:var(--gold2);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.88}
+.message.is-playing .heartbeat path{filter:drop-shadow(0 0 2px rgba(215,189,136,.35))}
+.entry-popup{padding:27px 29px 25px}
+.entry-popup p{margin:0 auto 20px}
+
+
+
+
+
+/* V10 refinement: preserve the approved letter aesthetic with quieter controls. */
+.vn-toolbar{background:transparent;border:0;padding:10px 3px;margin:12px 2px 8px}
+.vn-toolbar button{padding:6px 9px;border:1px solid var(--line-soft);background:transparent;color:var(--gold2);font:10px Georgia,"Times New Roman",serif;letter-spacing:.12em;box-shadow:none}
+.vn-toolbar button:hover{background:rgba(185,151,92,.09);transform:none}
+.vn-toolbar .gold-btn{background:rgba(185,151,92,.10);color:var(--gold2);border-color:var(--line)}
+.vn-toolbar .gold-btn:hover{background:rgba(185,151,92,.17)}
+#repeatMode{font:10px Georgia,"Times New Roman",serif;letter-spacing:.06em;border-color:var(--line-soft)}
+.message.rover .speaker:after{content:none!important}
+.message.rover:before{display:none}
+#heartButton{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border:0;background:transparent;color:var(--gold2);font:16px Georgia,serif;letter-spacing:0;cursor:pointer}
+#heartButton span{font:10px Georgia,serif;color:var(--muted);letter-spacing:.04em}
+.reply-prompt{margin:14px 12px 10px;padding:13px 14px;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);text-align:center}
+.reply-prompt p{margin:0 0 10px;color:var(--muted);font:italic 12px Georgia,"Times New Roman",serif;letter-spacing:.05em}
+.reply-choice{padding:8px 14px;border:1px solid var(--line);border-radius:3px;background:rgba(185,151,92,.08);color:var(--gold2);font:12px Georgia,"Times New Roman",serif;letter-spacing:.04em}
+.reply-choice:hover{background:rgba(185,151,92,.15);transform:none}
+.typing-indicator{padding:9px 14px;text-align:center;color:var(--muted);font:italic 11px Georgia,"Times New Roman",serif;letter-spacing:.07em}
+.message[hidden],.reply-prompt[hidden],.typing-indicator[hidden]{display:none!important}
+#resumeSaved:disabled{opacity:.38;cursor:default}
+.vn-toolbar button:disabled{opacity:.35;cursor:default}
+@media(max-width:620px){.vn-toolbar{padding:8px 2px}.vn-toolbar .control-group{width:auto}.reply-prompt{margin-left:4px;margin-right:4px}}
+</style></head><body class="locked">
+<div class="bg-art"></div><div class="bg-wash"></div><div class="stars" id="stars"></div>
+<div aria-labelledby="entryNotice" aria-modal="true" class="entry-gate" id="entryGate" role="dialog">
+<div class="entry-popup">
+<p id="entryNotice">You have received a voice recording from Luuk Herssen.</p>
+<button class="gold-btn" id="openArchive" type="button">OPEN MESSAGE</button>
+</div>
+</div>
+<div class="wrap">
+<div class="topbar"><div><div class="kicker"></div><h1>Wavesline Archive</h1><div class="subtitle">Graduation · Message Archive</div></div><button class="theme-btn" id="theme">LIGHT / DARK</button></div>
+<main class="frame">
+<div class="archive-head"><h2>Happy Graduation. —Luuk Herssen</h2><span>From the Official Game</span><button aria-label="Send a heart" id="heartButton" title="Send a heart" type="button">♡ <span id="heartCount">0</span></button></div>
+<div class="vn-toolbar">
+<div class="control-group"><button class="gold-btn" id="playAll" type="button">▶ AUTO PLAY</button><button disabled="" id="resumeSaved" title="Resume from your last listening position" type="button">RESUME</button><button id="stopAll" type="button">STOP</button></div>
+<div class="control-group"><button aria-label="Previous message" id="previousMessage" type="button">‹ PREV</button><button aria-label="Next message" id="nextMessage" type="button">NEXT ›</button><select aria-label="Replay setting" id="repeatMode"><option value="once">Play once</option><option value="one">Repeat message</option><option value="all">Loop conversation</option></select></div>
+</div>
+<section class="messages" id="messages">
+<article class="message luuk" data-index="1" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">Happy graduation! Hmm, I never thought I'd be saying that to you so soon.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 1" class="play" type="button">▶</button>
+<span class="duration">06s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_01.mp3"></audio>
+</article>
+<article class="message rover" data-index="2" hidden="True">
+<div class="speaker">Rover</div>
+<div class="message-body">Is that regret I'm getting from you?</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+</div>
+<div class="audio-row">
+<button aria-label="Play message 2" class="play" type="button">▶</button>
+<span class="duration">02s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_02.mp3"></audio>
+</article>
+<article class="message luuk" data-index="3" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">Saying goodbye to an old friend again will always be cause for regret. But in itself, graduation is a good thing. It's the start of something new.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 3" class="play" type="button">▶</button>
+<span class="duration">10s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_03.mp3"></audio>
+</article>
+<article class="message luuk" data-index="4" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">I've seen off plenty of graduates over the years. Each time, including this one, I'm struck by the same sentiment. All that bright hope and energy... that's what has kept me here in Lahai-Roi all this time.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 4" class="play" type="button">▶</button>
+<span class="duration">14s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_04.mp3"></audio>
+</article>
+<article class="message luuk" data-index="5" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">If I remember correctly, you're heading back to Jinzhou, yes? That city over in Huanglong.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 5" class="play" type="button">▶</button>
+<span class="duration">06s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_05.mp3"></audio>
+</article>
+<article class="message rover" data-index="6" hidden="True">
+<div class="speaker">Rover</div>
+<div class="message-body">That's right.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+</div>
+<div class="audio-row">
+<button aria-label="Play message 6" class="play" type="button">▶</button>
+<span class="duration">01s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_06.mp3"></audio>
+</article>
+<article class="message luuk" data-index="7" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">Hmm... I've been to many places, but Jinzhou never quite made the list. It intrigues me more every time you mention it, though.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 7" class="play" type="button">▶</button>
+<span class="duration">09s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_07.mp3"></audio>
+</article>
+<article class="message luuk" data-index="8" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">Morning stalls, teahouse chatter, streets full of life. A far cry from this place sleeping beneath the frostlands.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 8" class="play" type="button">▶</button>
+<span class="duration">10s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_08.mp3"></audio>
+</article>
+<article class="message luuk" data-index="9" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">You've made it sound rather tempting, you know... I wonder if fate will ever point me in that direction.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 9" class="play" type="button">▶</button>
+<span class="duration">06s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_09.mp3"></audio>
+</article>
+<article class="message rover" data-index="10" hidden="True">
+<div class="speaker">Rover</div>
+<div class="message-body">Want to come with me?</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+</div>
+<div class="audio-row">
+<button aria-label="Play message 10" class="play" type="button">▶</button>
+<span class="duration">01s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_10.mp3"></audio>
+</article>
+<article class="message luuk" data-index="11" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">Haha. Well, that depends on whether the Academy is willing to let me go. Somehow I doubt President Lucilla would say yes. She's already filled our schedules.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 11" class="play" type="button">▶</button>
+<span class="duration">13s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_11.mp3"></audio>
+</article>
+<article class="message luuk" data-index="12" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">But hey, it's not all grind. Whenever I visit the frostlands and watch the snow dance across the sky, I think back to that moment... Remember what you told me? “Bright, passionate students, beautiful snow.”</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 12" class="play" type="button">▶</button>
+<span class="duration">17s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_12.mp3"></audio>
+</article>
+<article class="message luuk" data-index="13" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">I came here with nothing but a “let's just see where this goes” kind of mindset. And before I knew it, years had slipped by here in Lahai-Roi.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 13" class="play" type="button">▶</button>
+<span class="duration">09s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_13.mp3"></audio>
+</article>
+<article class="message luuk" data-index="14" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">You know, trying something new like that wasn't such a bad thing. You were right. I've lived a completely different life here. But of course, I'll speak with the President for some time off sooner or later.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 14" class="play" type="button">▶</button>
+<span class="duration">14s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_14.mp3"></audio>
+</article>
+<article class="message luuk" data-index="15" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">When work finally slows down, and the timing feels right... maybe I'll take a long leave to go see Huanglong?</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 15" class="play" type="button">▶</button>
+<span class="duration">07s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_15.mp3"></audio>
+</article>
+<article class="message luuk" data-index="16" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">I hear their medical practices are fairly ancient, completely different from what I grew up learning. Would be fascinating to see it firsthand.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 16" class="play" type="button">▶</button>
+<span class="duration">08s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_16.mp3"></audio>
+</article>
+<article class="message luuk" data-index="17" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">If you happen to know someone in that field, you might introduce me.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 17" class="play" type="button">▶</button>
+<span class="duration">04s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_17.mp3"></audio>
+</article>
+<article class="message rover" data-index="18" hidden="True">
+<div class="speaker">Rover</div>
+<div class="message-body">Actually, I do know a doctor...</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+</div>
+<div class="audio-row">
+<button aria-label="Play message 18" class="play" type="button">▶</button>
+<span class="duration">02s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_18.mp3"></audio>
+</article>
+<article class="message rover" data-index="19" hidden="True">
+<div class="speaker">Rover</div>
+<div class="message-body">Though he's not practicing anymore.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+</div>
+<div class="audio-row">
+<button aria-label="Play message 19" class="play" type="button">▶</button>
+<span class="duration">02s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_19.mp3"></audio>
+</article>
+<article class="message luuk" data-index="20" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">Oh? That's even better.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 20" class="play" type="button">▶</button>
+<span class="duration">02s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_20.mp3"></audio>
+</article>
+<article class="message luuk" data-index="21" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">People who change professions tend to be far more interesting than the ones who stay put. If I ever get the chance, I'd love to meet him.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 21" class="play" type="button">▶</button>
+<span class="duration">08s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_21.mp3"></audio>
+</article>
+<article class="message luuk" data-index="22" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">Well, I should let you go now. Our graduate has a packed schedule, I presume?</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 22" class="play" type="button">▶</button>
+<span class="duration">05s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_22.mp3"></audio>
+</article>
+<article class="message rover" data-index="23" hidden="True">
+<div class="speaker">Rover</div>
+<div class="message-body">Yeah, I'm almost done here.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+</div>
+<div class="audio-row">
+<button aria-label="Play message 23" class="play" type="button">▶</button>
+<span class="duration">03s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_23.mp3"></audio>
+</article>
+<article class="message luuk" data-index="24" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">Travel safe, then. When you return to Lahai-Roi someday... or when I visit Huanglong, remember to tell me all about your journey.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 24" class="play" type="button">▶</button>
+<span class="duration">09s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_24.mp3"></audio>
+</article>
+<article class="message luuk" data-index="25" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">Once again, happy graduation.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 25" class="play" type="button">▶</button>
+<span class="duration">03s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_25.mp3"></audio>
+</article>
+<article class="message luuk" data-index="26" hidden="True">
+<div class="speaker">Luuk</div>
+<div class="message-body">It's a long road ahead—but you'll walk it beautifully.</div>
+<div class="message-tools">
+<button aria-expanded="false" class="reveal-btn" type="button">TAP TO READ</button>
+
+</div>
+<div class="audio-row">
+<button aria-label="Play message 26" class="play" type="button">▶</button>
+<span class="duration">04s</span>
+<div class="track"><span></span></div>
+<span class="status">Voice message</span>
+</div>
+<audio preload="none" src="audio/message_26.mp3"></audio>
+<div class="final-message-label">Luuk's last message as of Version 3.4</div>
+</article>
+</section><div aria-live="polite" class="reply-prompt" hidden="True" id="replyPrompt"><p>Choose your reply</p><button class="reply-choice" id="sendReply" type="button">Send reply</button></div><div aria-live="polite" class="typing-indicator" hidden="True" id="typingIndicator" role="status">Luuk Herssen is replying...</div>
+<div class="controls"><span aria-live="polite" id="playState" role="status">Not started</span></div>
+</main>
+</div>
+<script>
+const root=document.documentElement;
+function applyTheme(t){root.dataset.theme=t;try{localStorage.setItem('bb-listening-theme',t)}catch(e){}}
+let savedTheme=null;try{savedTheme=localStorage.getItem('bb-listening-theme')}catch(e){}
+if(savedTheme)applyTheme(savedTheme);else if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)applyTheme('light');
+document.getElementById('theme').onclick=()=>{applyTheme(root.dataset.theme==='light'?'dark':'light');playUiSound('tap')};
+
+const cards=[...document.querySelectorAll('.message')];
+const audios=cards.map(c=>c.querySelector('audio'));
+const groups=[
+  {luuk:[1],rover:[2],choice:'Ask whether that sounds like regret'},
+  {luuk:[3,4,5],rover:[6],choice:'Confirm you’re heading back to Jinzhou'},
+  {luuk:[7,8,9],rover:[10],choice:'Invite him to come with you'},
+  {luuk:[11,12,13,14,15,16,17],rover:[18,19],choice:'Mention the doctor you know'},
+  {luuk:[20,21,22],rover:[23],choice:'(reluctantly say yes)'},
+  {luuk:[24,25,26],rover:[],choice:null}
+];
+let groupIndex=0,luukPos=0,current=-1,playingAll=false,phase='locked',restoredProgress=null,typingTimer=null;
+const PROGRESS_KEY='bb-wavesline-progress-v2';
+const replyPrompt=document.getElementById('replyPrompt');
+const typingIndicator=document.getElementById('typingIndicator');
+const resumeButton=document.getElementById('resumeSaved');
+const playState=document.getElementById('playState');
+const audioByMessage=n=>audios[n-1];
+const cardByMessage=n=>cards[n-1];
+function setState(s){if(playState)playState.textContent=s}
+function readProgress(){try{const v=JSON.parse(localStorage.getItem(PROGRESS_KEY)||'null');if(v&&Number.isInteger(v.group)&&v.group>=0&&v.group<groups.length&&Number.isInteger(v.pos)&&v.pos>=0)return v}catch(e){}return null}
+function saveProgress(time){try{localStorage.setItem(PROGRESS_KEY,JSON.stringify({group:groupIndex,pos:luukPos,time:time||0,phase,updated:Date.now()}))}catch(e){}}
+function syncResume(){const v=restoredProgress||readProgress();resumeButton.disabled=!v}
+function clearProgress(){try{localStorage.removeItem(PROGRESS_KEY)}catch(e){}restoredProgress=null;syncResume()}
+
+let sfxContext=null,lastSfx=0;
+function playUiSound(kind='tap'){
+  try{
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    if(!sfxContext)sfxContext=new C();
+    if(sfxContext.state==='suspended')sfxContext.resume();
+    const now=sfxContext.currentTime;
+    if(now-lastSfx<.075)return;lastSfx=now;
+    const gain=sfxContext.createGain();gain.connect(sfxContext.destination);
+    const osc=sfxContext.createOscillator();osc.connect(gain);
+    if(kind==='chime'){
+      osc.type='sine';osc.frequency.setValueAtTime(659.25,now);osc.frequency.setValueAtTime(783.99,now+.13);
+      gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+.34);
+      osc.start(now);osc.stop(now+.36);
+    }else if(kind==='incoming'){
+      osc.type='sine';osc.frequency.setValueAtTime(587.33,now);osc.frequency.exponentialRampToValueAtTime(493.88,now+.16);
+      gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.018,now+.018);gain.gain.exponentialRampToValueAtTime(.0001,now+.22);
+      osc.start(now);osc.stop(now+.24);
+    }else{
+      osc.type='triangle';osc.frequency.setValueAtTime(880,now);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.012,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+.055);
+      osc.start(now);osc.stop(now+.06);
+    }
+  }catch(e){}
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,select');
+  if(t&&!['openArchive','sendReply','heartButton'].includes(t.id))playUiSound('tap');
+},true);
+
+const starLayer=document.getElementById('stars');
+if(starLayer){for(let i=0;i<42;i++){const s=document.createElement('i');s.className='star';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.setProperty('--speed',(3+Math.random()*5)+'s');s.style.setProperty('--delay',(-Math.random()*7)+'s');starLayer.appendChild(s)}}
+
+let audioContext=null,analyserNodes=[],waveformFrame=0;
+function setupAudioAnalysis(){
+  if(audioContext)return;
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
+  try{
+    audioContext=new AudioCtx();
+    audios.forEach(audio=>{const source=audioContext.createMediaElementSource(audio);const analyser=audioContext.createAnalyser();analyser.fftSize=512;analyser.smoothingTimeConstant=.78;source.connect(analyser);analyser.connect(audioContext.destination);analyserNodes.push({analyser,data:new Uint8Array(analyser.fftSize)})});
+  }catch(e){audioContext=null;analyserNodes=[]}
+}
+function drawLiveWaveforms(){
+  cancelAnimationFrame(waveformFrame);
+  const draw=()=>{let active=false;audios.forEach((audio,i)=>{const path=cards[i]._wavePath,node=analyserNodes[i];if(!path)return;if(!audio.paused&&!audio.ended&&node){active=true;node.analyser.getByteTimeDomainData(node.data);const count=75,mid=16,amp=13,step=300/(count-1);let d='';for(let k=0;k<count;k++){const sample=node.data[Math.floor(k*(node.data.length-1)/(count-1))]||128;const y=mid+((sample-128)/128)*amp;d+=(k?' L':'M')+(k*step).toFixed(1)+' '+y.toFixed(2)}path.setAttribute('d',d)}else path.setAttribute('d','M0 16 H300')});if(active)waveformFrame=requestAnimationFrame(draw)};
+  waveformFrame=requestAnimationFrame(draw);
+}
+function makeWaveforms(){
+  cards.forEach((c,i)=>{const track=c.querySelector('.track');if(!track)return;const wave=document.createElementNS('http://www.w3.org/2000/svg','svg');wave.setAttribute('class','heartbeat');wave.setAttribute('viewBox','0 0 300 32');wave.setAttribute('preserveAspectRatio','none');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M0 16 H300');wave.appendChild(path);track.appendChild(wave);c._wavePath=path});
+}
+function resetAudioCard(i){const c=cards[i];if(!c)return;const b=c.querySelector('.play');if(b)b.textContent='▶';const tr=c.querySelector('.track span');if(tr)tr.style.width='0%';c.classList.remove('is-playing','is-paused')}
+function pauseAll(){audios.forEach((a,i)=>{a.pause();resetAudioCard(i)});cancelAnimationFrame(waveformFrame)}
+function hideFuture(){
+  cards.forEach(c=>{c.hidden=true;c.classList.remove('arrived','selected','revealed')});
+  replyPrompt.hidden=true;typingIndicator.hidden=true;
+}
+function revealLuuk(n,withSound=true){
+  const c=cardByMessage(n);c.hidden=false;c.classList.add('arrived','revealed');
+  if(withSound)playUiSound('incoming');
+  c.querySelector('.speaker').textContent='Luuk';
+  c.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function revealRover(n){
+  const c=cardByMessage(n);c.hidden=false;c.classList.add('arrived','revealed');
+  c.querySelector('.speaker').textContent='Rover';
+  c.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function showGroupStart(g=groupIndex){
+  groupIndex=g;luukPos=0;phase='listening';replyPrompt.hidden=true;typingIndicator.hidden=true;
+  const n=groups[groupIndex].luuk[0];revealLuuk(n);current=n-1;
+  cards.forEach(c=>c.classList.remove('selected'));cardByMessage(n).classList.add('selected');
+  setState('Ready');saveProgress(0);
+}
+function showReplyPrompt(){
+  pauseAll();current=-1;playingAll=false;phase='reply';replyPrompt.hidden=false;typingIndicator.hidden=true;
+  replyPrompt.querySelector('p').textContent='Your reply';
+  const b=document.getElementById('sendReply');b.textContent=groups[groupIndex].choice||'Continue';b.disabled=false;
+  setState('Awaiting reply');saveProgress(0);replyPrompt.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function advanceLuuk(autoPlay=true){
+  const g=groups[groupIndex];
+  if(luukPos+1<g.luuk.length){
+    luukPos++;const n=g.luuk[luukPos];revealLuuk(n);current=n-1;
+    cards.forEach(c=>c.classList.remove('selected'));cardByMessage(n).classList.add('selected');
+    saveProgress(0);if(autoPlay)playAt(n-1,true,false);
+  }else if(g.rover.length){showReplyPrompt()}
+  else{phase='finished';current=-1;playingAll=false;setState('Conversation complete');saveProgress(0)}
+}
+function playAt(i,chain=true,resume=false){
+  if(i<0||i>=audios.length)return;
+  const c=cards[i],a=audios[i],n=i+1,g=groups[groupIndex];
+  if(!g.luuk.includes(n))return;
+  pauseAll();current=i;playingAll=chain;phase='listening';
+  c.hidden=false;c.classList.add('arrived','revealed','selected');
+  cards.forEach(x=>x.classList.remove('selected'));c.classList.add('selected');
+  setupAudioAnalysis();if(audioContext&&audioContext.state==='suspended')audioContext.resume();
+  if(!resume)a.currentTime=0;
+  else if(restoredProgress&&Number.isFinite(restoredProgress.time))a.currentTime=restoredProgress.time;
+  a.play().then(()=>{restoredProgress=null;syncResume();c.querySelector('.play').textContent='Ⅱ';c.classList.add('is-playing');c.classList.remove('is-paused');setState('Now playing');saveProgress(a.currentTime);drawLiveWaveforms()}).catch(()=>{setState('Tap play to listen');});
+}
+function onAudioEnded(i){
+  resetAudioCard(i);if(current!==i)return;
+  const a=audios[i];saveProgress(0);
+  if(groups[groupIndex].luuk[luukPos]===i+1)advanceLuuk(true);
+}
+cards.forEach((c,i)=>{
+  const n=i+1,a=audios[i],play=c.querySelector('.play'),revealBtn=c.querySelector('.reveal-btn');
+  if(c.classList.contains('rover')){
+    const tools=c.querySelector('.message-tools');if(tools)tools.remove();
+    if(play)play.addEventListener('click',()=>{
+      if(!a.paused){a.pause();resetAudioCard(i);return}
+      pauseAll();current=-1;setupAudioAnalysis();if(audioContext&&audioContext.state==='suspended')audioContext.resume();
+      a.currentTime=0;a.play().then(()=>{play.textContent='Ⅱ';c.classList.add('is-playing');drawLiveWaveforms()}).catch(()=>{});
+    });
+    a.ontimeupdate=()=>{if(a.duration){const tr=c.querySelector('.track span');if(tr)tr.style.width=(a.currentTime/a.duration*100)+'%'}};
+    a.onended=()=>resetAudioCard(i);
+    a.onpause=()=>{if(current!==i)resetAudioCard(i)};
+  }else{
+    if(revealBtn)revealBtn.addEventListener('click',()=>{c.classList.toggle('revealed');revealBtn.textContent=c.classList.contains('revealed')?'HIDE TRANSCRIPT':'TAP TO READ'});
+    if(play)play.addEventListener('click',()=>{if(current===i&&!a.paused){a.pause();play.textContent='▶';c.classList.remove('is-playing');c.classList.add('is-paused');playingAll=false;setState('Paused')}else{luukPos=groups[groupIndex].luuk.indexOf(n);if(luukPos<0)return;playAt(i,true,false)}});
+    a.ontimeupdate=()=>{if(a.duration){const tr=c.querySelector('.track span');if(tr)tr.style.width=(a.currentTime/a.duration*100)+'%'}if(current===i)saveProgress(a.currentTime)};
+    a.onended=()=>onAudioEnded(i);
+    a.onpause=()=>{if(current===i&&!a.ended){c.classList.remove('is-playing');c.classList.add('is-paused');saveProgress(a.currentTime)}};
+  }
+});
+makeWaveforms();
+
+document.getElementById('openArchive').onclick=()=>{
+  document.body.classList.remove('locked');document.getElementById('entryGate').remove();playUiSound('chime');
+  const saved=readProgress();
+  if(saved){restoredProgress=saved;groupIndex=saved.group;luukPos=Math.min(saved.pos,groups[groupIndex].luuk.length-1);hideFuture();
+    for(let g=0;g<groupIndex;g++){groups[g].luuk.forEach(n=>revealLuuk(n,false));groups[g].rover.forEach(revealRover)}
+    groups[groupIndex].luuk.slice(0,luukPos+1).forEach(n=>revealLuuk(n,false));
+    const n=groups[groupIndex].luuk[luukPos];current=n-1;cards.forEach(c=>c.classList.remove('selected'));cardByMessage(n).classList.add('selected');
+    if(saved.phase==='reply'||saved.phase==='typing'){groups[groupIndex].rover.forEach(revealRover);if(saved.phase==='typing')startTypingDelay();else showReplyPrompt()}
+    else{phase='listening';audios[current].currentTime=saved.time||0;setState('Paused')}
+    syncResume();
+  }else{showGroupStart(0);setState('Ready')}
+};
+function startTypingDelay(){
+  phase='typing';replyPrompt.hidden=true;typingIndicator.hidden=false;setState('Luuk is replying');
+  saveProgress(0);
+  const delay=1000+Math.floor(Math.random()*2001);
+  document.querySelectorAll('.message.rover .play').forEach(b=>b.disabled=true);
+  clearTimeout(typingTimer);typingTimer=setTimeout(()=>{typingIndicator.hidden=true;document.querySelectorAll('.message.rover .play').forEach(b=>b.disabled=false);const next=groupIndex+1;if(next<groups.length){showGroupStart(next)}else{phase='finished';setState('Conversation complete')}},delay);
+}
+function playRoverReplies(messageNumbers){
+  pauseAll();current=-1;playingAll=false;
+  const queue=[...messageNumbers];
+  const playNext=()=>{
+    if(!queue.length){startTypingDelay();return}
+    const n=queue.shift(),c=cardByMessage(n),a=audioByMessage(n),button=c.querySelector('.play');
+    if(!c||!a){playNext();return}
+    c.hidden=false;c.classList.add('arrived','revealed','selected');
+    c.querySelector('.speaker').textContent='Rover';
+    c.scrollIntoView({behavior:'smooth',block:'nearest'});
+    a.currentTime=0;
+    a.onended=()=>{resetAudioCard(n-1);playNext()};
+    a.play().then(()=>{
+      if(button)button.textContent='Ⅱ';
+      c.classList.add('is-playing');
+      setState('Rover is replying');
+    }).catch(()=>{
+      resetAudioCard(n-1);
+      playNext();
+    });
+  };
+  playNext();
+}
+document.getElementById('sendReply').onclick=()=>{
+  if(phase!=='reply')return;
+  playUiSound('tap');replyPrompt.hidden=true;
+  const roverMessages=groups[groupIndex].rover;
+  roverMessages.forEach(revealRover);
+  phase='typing';saveProgress(0);
+  playRoverReplies(roverMessages);
+};
+document.getElementById('playAll').onclick=()=>{
+  if(phase==='locked')return;
+  if(phase==='reply'||phase==='typing')return;
+  if(phase==='finished'){showGroupStart(0)}
+  const n=groups[groupIndex].luuk[luukPos];playAt(n-1,true,false);
+};
+document.getElementById('stopAll').onclick=()=>{pauseAll();playingAll=false;current=-1;phase='stopped';setState('Stopped');saveProgress(0)};
+document.getElementById('resumeSaved').onclick=()=>{
+  const saved=restoredProgress||readProgress();if(!saved)return;
+  groupIndex=saved.group;luukPos=Math.min(saved.pos,groups[groupIndex].luuk.length-1);
+  if(saved.phase==='reply'){showReplyPrompt();return}
+  if(saved.phase==='typing'){groups[groupIndex].rover.forEach(revealRover);startTypingDelay();return}
+  const n=groups[groupIndex].luuk[luukPos];playAt(n-1,true,true);
+  const a=audios[n-1];a.currentTime=saved.time||0;
+};
+document.getElementById('previousMessage').onclick=()=>{
+  if(phase==='reply'||phase==='typing')return;
+  const g=groups[groupIndex];if(luukPos>0){pauseAll();luukPos--;const n=g.luuk[luukPos];current=n-1;revealLuuk(n);cards.forEach(c=>c.classList.remove('selected'));cardByMessage(n).classList.add('selected');setState('Paused');saveProgress(0)}
+};
+document.getElementById('nextMessage').onclick=()=>{
+  if(phase==='reply'||phase==='typing'||phase==='finished')return;
+  pauseAll();if(luukPos<groups[groupIndex].luuk.length-1)advanceLuuk(false);else showReplyPrompt();
+};
+document.getElementById('repeatMode').addEventListener('change',e=>{});
+document.addEventListener('keydown',e=>{
+  if(document.body.classList.contains('locked'))return;
+  const t=e.target;if(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable))return;
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.code==='Space'){e.preventDefault();if(current>=0){const a=audios[current];if(!a.paused)a.pause();else playAt(current,true,true)}}
+  else if(e.key==='ArrowLeft'){e.preventDefault();document.getElementById('previousMessage').click()}
+  else if(e.key==='ArrowRight'){e.preventDefault();document.getElementById('nextMessage').click()}
+  else if(e.key==='Escape'){e.preventDefault();document.getElementById('stopAll').click()}
+});
+window.addEventListener('pagehide',()=>{if(current>=0)saveProgress(audios[current].currentTime)});
+window.addEventListener('beforeunload',()=>{if(current>=0)saveProgress(audios[current].currentTime)});
+
+let heartCount=0;try{heartCount=Number(localStorage.getItem('bb-wavesline-heart-count')||0)||0}catch(e){}
+const heartButton=document.getElementById('heartButton'),heartValue=document.getElementById('heartCount');
+heartValue.textContent=String(heartCount);
+heartButton.onclick=()=>{heartCount++;heartValue.textContent=String(heartCount);try{localStorage.setItem('bb-wavesline-heart-count',String(heartCount))}catch(e){}playUiSound('tap')};
+syncResume();
+</script></body></html>

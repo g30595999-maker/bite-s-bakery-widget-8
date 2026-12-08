@@ -1,0 +1,210 @@
+[
+  {
+    "n": 1,
+    "speaker": "Luuk",
+    "file": "audio/message_01.mp3",
+    "approx_start": 2.69,
+    "approx_end": 8.99,
+    "display_duration": 6
+  },
+  {
+    "n": 2,
+    "speaker": "Rover",
+    "file": "audio/message_02.mp3",
+    "approx_start": 8.99,
+    "approx_end": 11.09,
+    "display_duration": 2
+  },
+  {
+    "n": 3,
+    "speaker": "Luuk",
+    "file": "audio/message_03.mp3",
+    "approx_start": 12.65,
+    "approx_end": 23.03,
+    "display_duration": 10
+  },
+  {
+    "n": 4,
+    "speaker": "Luuk",
+    "file": "audio/message_04.mp3",
+    "approx_start": 25.77,
+    "approx_end": 39.87,
+    "display_duration": 14
+  },
+  {
+    "n": 5,
+    "speaker": "Luuk",
+    "file": "audio/message_05.mp3",
+    "approx_start": 41.41,
+    "approx_end": 47.81,
+    "display_duration": 6
+  },
+  {
+    "n": 6,
+    "speaker": "Rover",
+    "file": "audio/message_06.mp3",
+    "approx_start": 47.81,
+    "approx_end": 48.87,
+    "display_duration": 1
+  },
+  {
+    "n": 7,
+    "speaker": "Luuk",
+    "file": "audio/message_07.mp3",
+    "approx_start": 51.56,
+    "approx_end": 60.94,
+    "display_duration": 9
+  },
+  {
+    "n": 8,
+    "speaker": "Luuk",
+    "file": "audio/message_08.mp3",
+    "approx_start": 60.94,
+    "approx_end": 71.37,
+    "display_duration": 10
+  },
+  {
+    "n": 9,
+    "speaker": "Luuk",
+    "file": "audio/message_09.mp3",
+    "approx_start": 71.37,
+    "approx_end": 77.62,
+    "display_duration": 6
+  },
+  {
+    "n": 10,
+    "speaker": "Rover",
+    "file": "audio/message_10.mp3",
+    "approx_start": 79.53,
+    "approx_end": 80.45,
+    "display_duration": 1
+  },
+  {
+    "n": 11,
+    "speaker": "Luuk",
+    "file": "audio/message_11.mp3",
+    "approx_start": 82.11,
+    "approx_end": 94.62,
+    "display_duration": 13
+  },
+  {
+    "n": 12,
+    "speaker": "Luuk",
+    "file": "audio/message_12.mp3",
+    "approx_start": 96.96,
+    "approx_end": 114.33,
+    "display_duration": 17
+  },
+  {
+    "n": 13,
+    "speaker": "Luuk",
+    "file": "audio/message_13.mp3",
+    "approx_start": 116.46,
+    "approx_end": 124.93,
+    "display_duration": 9
+  },
+  {
+    "n": 14,
+    "speaker": "Luuk",
+    "file": "audio/message_14.mp3",
+    "approx_start": 127.96,
+    "approx_end": 142.82,
+    "display_duration": 14
+  },
+  {
+    "n": 15,
+    "speaker": "Luuk",
+    "file": "audio/message_15.mp3",
+    "approx_start": 142.82,
+    "approx_end": 150.25,
+    "display_duration": 7
+  },
+  {
+    "n": 16,
+    "speaker": "Luuk",
+    "file": "audio/message_16.mp3",
+    "approx_start": 152.75,
+    "approx_end": 161.5,
+    "display_duration": 8
+  },
+  {
+    "n": 17,
+    "speaker": "Luuk",
+    "file": "audio/message_17.mp3",
+    "approx_start": 161.5,
+    "approx_end": 165.87,
+    "display_duration": 4
+  },
+  {
+    "n": 18,
+    "speaker": "Rover",
+    "file": "audio/message_18.mp3",
+    "approx_start": 168.19,
+    "approx_end": 172.76,
+    "display_duration": 2
+  },
+  {
+    "n": 19,
+    "speaker": "Rover",
+    "file": "audio/message_19.mp3",
+    "approx_start": 172.76,
+    "approx_end": 172.76,
+    "display_duration": 2
+  },
+  {
+    "n": 20,
+    "speaker": "Luuk",
+    "file": "audio/message_20.mp3",
+    "approx_start": 174.98,
+    "approx_end": 177.04,
+    "display_duration": 2
+  },
+  {
+    "n": 21,
+    "speaker": "Luuk",
+    "file": "audio/message_21.mp3",
+    "approx_start": 180.2,
+    "approx_end": 188.76,
+    "display_duration": 8
+  },
+  {
+    "n": 22,
+    "speaker": "Luuk",
+    "file": "audio/message_22.mp3",
+    "approx_start": 188.76,
+    "approx_end": 194.11,
+    "display_duration": 5
+  },
+  {
+    "n": 23,
+    "speaker": "Rover",
+    "file": "audio/message_23.mp3",
+    "approx_start": 196.29,
+    "approx_end": 198.93,
+    "display_duration": 3
+  },
+  {
+    "n": 24,
+    "speaker": "Luuk",
+    "file": "audio/message_24.mp3",
+    "approx_start": 201.34,
+    "approx_end": 210.15,
+    "display_duration": 9
+  },
+  {
+    "n": 25,
+    "speaker": "Luuk",
+    "file": "audio/message_25.mp3",
+    "approx_start": 211.9,
+    "approx_end": 215.25,
+    "display_duration": 3
+  },
+  {
+    "n": 26,
+    "speaker": "Luuk",
+    "file": "audio/message_26.mp3",
+    "approx_start": 215.25,
+    "approx_end": 219.71,
+    "display_duration": 4
+  }
+]
